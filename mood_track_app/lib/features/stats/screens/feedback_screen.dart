@@ -2,8 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:animate_do/animate_do.dart';
-import '../models/mood_entry.dart';
-import '../services/mood_service.dart';
+import '../../mood/models/mood_entry.dart';
+import '../../mood/services/mood_service.dart';
 
 class FeedbackScreen extends ConsumerWidget {
   const FeedbackScreen({super.key});
