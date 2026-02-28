@@ -42,6 +42,10 @@ class MoodVerseApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       initialRoute: '/',
+import 'features/admin/screens/admin_dashboard.dart';
+
+// ... (inside main.dart)
+
       routes: {
         '/': (context) => const SplashScreen(),
         '/onboarding': (context) => const OnboardingScreen(),
@@ -51,6 +55,7 @@ class MoodVerseApp extends ConsumerWidget {
         '/challenge_hub': (context) => const ChallengeHub(),
         '/feedback': (context) => const FeedbackScreen(),
         '/stats': (context) => const MoodStatsScreen(),
+        '/admin': (context) => const AdminDashboard(),
       },
     );
   }
