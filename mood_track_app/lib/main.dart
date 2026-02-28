@@ -13,6 +13,8 @@ import 'features/stats/screens/mood_stats_screen.dart';
 import 'features/auth/services/auth_service.dart';
 import 'firebase_options.dart';
 
+import 'features/admin/screens/admin_dashboard.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
@@ -42,10 +44,6 @@ class MoodVerseApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       initialRoute: '/',
-import 'features/admin/screens/admin_dashboard.dart';
-
-// ... (inside main.dart)
-
       routes: {
         '/': (context) => const SplashScreen(),
         '/onboarding': (context) => const OnboardingScreen(),
