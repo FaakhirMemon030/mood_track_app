@@ -10,6 +10,8 @@ class AuthService {
 
   User? get currentUser => _auth.currentUser;
 
+  bool get isAdmin => currentUser?.email == 'admin@moodtrackapp.com';
+
   Future<UserCredential?> signUpWithEmail(String email, String password) async {
     try {
       return await _auth.createUserWithEmailAndPassword(

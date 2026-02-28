@@ -33,4 +33,14 @@ class MoodService {
             .map((doc) => MoodEntry.fromMap(doc.id, doc.data()))
             .toList());
   }
+
+  Stream<List<MoodEntry>> getAllMoodHistory() {
+    return _firestore
+        .collection('mood_logs')
+        .orderBy('timestamp', descending: true)
+        .snapshots()
+        .map((snapshot) => snapshot.docs
+            .map((doc) => MoodEntry.fromMap(doc.id, doc.data()))
+            .toList());
+  }
 }
