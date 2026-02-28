@@ -4,9 +4,18 @@ import '../../../core/theme/app_theme.dart';
 import '../models/mood_entry.dart';
 import '../../challenges/widgets/breathing_bubble.dart';
 import '../../games/screens/bubble_pop_game.dart';
+import '../../challenges/widgets/joke_widget.dart';
+import '../../challenges/widgets/quiz_widget.dart';
 
-class ChallengeHub extends StatelessWidget {
+class ChallengeHub extends StatefulWidget {
   const ChallengeHub({super.key});
+
+  @override
+  State<ChallengeHub> createState() => _ChallengeHubState();
+}
+
+class _ChallengeHubState extends State<ChallengeHub> {
+  int _currentStep = 0; // 0: Joke, 1: Quiz, 2: Game/Special Mission
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +24,15 @@ class ChallengeHub extends StatelessWidget {
     final logId = args['logId'] as String;
 
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       body: Stack(
         children: [
           Container(
@@ -30,8 +48,15 @@ class ChallengeHub extends StatelessWidget {
             child: Column(
               children: [
                 _buildHeader(mood),
+                const SizedBox(height: 20),
+                _buildProgressDots(),
                 Expanded(
-                  child: _buildChallengeContent(context, mood, logId),
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: _buildChallengeContent(context, mood, logId),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -41,36 +66,67 @@ class ChallengeHub extends StatelessWidget {
     );
   }
 
+  Widget _buildProgressDots() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(3, (index) {
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          width: 40,
+          height: 8,
+          decoration: BoxDecoration(
+            color: index <= _currentStep ? AppTheme.secondaryColor : Colors.white10,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        );
+      }),
+    );
+  }
+
   Widget _buildHeader(MoodType mood) {
     return Padding(
-      padding: const EdgeInsets.all(24.0),
+      padding: const EdgeInsets.symmetric(vertical: 24),
       child: Column(
         children: [
           FadeInDown(
             child: Text(
-              'Your ${mood.name.toUpperCase()} Mission',
+              'Mission: ${mood.name.toUpperCase()}',
               style: const TextStyle(
-                fontSize: 28,
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
-                letterSpacing: 1.5,
+                letterSpacing: 2,
               ),
             ),
           ),
           const SizedBox(height: 8),
-          FadeInDown(
-            delay: const Duration(milliseconds: 200),
-            child: const Text(
-              'Complete this mission to feel better!',
-              style: TextStyle(color: Colors.white70, fontSize: 16),
-            ),
+          Text(
+            _getStepTitle(),
+            style: const TextStyle(color: AppTheme.secondaryColor, fontSize: 16),
           ),
         ],
       ),
     );
   }
 
+  String _getStepTitle() {
+    switch (_currentStep) {
+      case 0: return "STEP 1: REVEAL";
+      case 1: return "STEP 2: ENLIGHTEN";
+      case 2: return "STEP 3: CONQUER";
+      default: return "";
+    }
+  }
+
   Widget _buildChallengeContent(BuildContext context, MoodType mood, String logId) {
+    if (_currentStep == 0) {
+      return JokeWidget(mood: mood, onComplete: _nextStep);
+    }
+    if (_currentStep == 1) {
+      return QuizWidget(mood: mood, onComplete: _nextStep);
+    }
+
+    // Step 2: Final Special Mission
     switch (mood) {
       case MoodType.sad:
         return _buildSmileMission(context, logId);
@@ -85,30 +141,33 @@ class ChallengeHub extends StatelessWidget {
     }
   }
 
+  void _nextStep() {
+    setState(() => _currentStep++);
+  }
+
+  // Activity UI (Step 2 final)
   Widget _buildSmileMission(BuildContext context, String logId) {
     return FadeInUp(
       child: GlassContainer(
-        margin: const EdgeInsets.all(24),
         padding: const EdgeInsets.all(32),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.face_retouching_natural, size: 80, color: Colors.blueAccent),
             const SizedBox(height: 24),
             const Text(
-              'The Smile Mission',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
+              'Final Mission: SMILE',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
             ),
             const SizedBox(height: 16),
             const Text(
-              'Record a 5-second video of yourself making a monkey face or call a friend and just say "Meow"!',
+              'Record a funny video of yourself or find a meme that makes you laugh out loud!',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, color: Colors.white70),
+              style: TextStyle(fontSize: 16, color: Colors.white70),
             ),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () => _completeActivity(context, logId, 'Smile Mission'),
-              child: const Text('I DID IT!'),
+              onPressed: () => _completeActivity(context, logId, 'Smile Sequence'),
+              child: const Text('I AM SMILING!'),
             ),
           ],
         ),
@@ -119,39 +178,33 @@ class ChallengeHub extends StatelessWidget {
   Widget _buildAngryMission(BuildContext context, String logId) {
     return FadeInUp(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
-            'Bubble Pop Blast',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Pop as many bubbles as you can to release the tension!',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16, color: Colors.white70),
+            'Pop the Angry Bubbles!',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
           ),
           const SizedBox(height: 32),
           GestureDetector(
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => BubblePopGame(logId: logId),
-                ),
+                MaterialPageRoute(builder: (context) => BubblePopGame(logId: logId)),
               );
             },
             child: Container(
-              width: 200,
-              height: 200,
+              width: 150,
+              height: 150,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.redAccent.withOpacity(0.3),
                 border: Border.all(color: Colors.redAccent, width: 2),
+                boxShadow: [BoxShadow(color: Colors.redAccent.withOpacity(0.2), blurRadius: 20)],
               ),
-              child: const Icon(Icons.pest_control_rodent, size: 80, color: Colors.white),
+              child: const Icon(Icons.flash_on, size: 64, color: Colors.white),
             ),
           ),
+          const SizedBox(height: 24),
+          const Text('Tap to start the blast!', style: TextStyle(color: Colors.white54)),
         ],
       ),
     );
@@ -160,18 +213,12 @@ class ChallengeHub extends StatelessWidget {
   Widget _buildAnxiousMission(BuildContext context, String logId) {
     return FadeInUp(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const BreathingBubble(),
           const SizedBox(height: 48),
-          const Text(
-            'Follow the bubble...',
-            style: TextStyle(fontSize: 20, color: Colors.white70),
-          ),
-          const SizedBox(height: 32),
           ElevatedButton(
-            onPressed: () => _completeActivity(context, logId, 'Breathing Exercise'),
-            child: const Text('I FEEL CALMER'),
+            onPressed: () => _completeActivity(context, logId, 'Calm Sequence'),
+            child: const Text('I FEEL BETTER'),
           ),
         ],
       ),
@@ -181,27 +228,25 @@ class ChallengeHub extends StatelessWidget {
   Widget _buildHappyMission(BuildContext context, String logId) {
     return FadeInUp(
       child: GlassContainer(
-        margin: const EdgeInsets.all(24),
         padding: const EdgeInsets.all(32),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.send_rounded, size: 80, color: Colors.yellowAccent),
             const SizedBox(height: 24),
             const Text(
               'Spread the Joy',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
             ),
             const SizedBox(height: 16),
             const Text(
-              'Tell a funny joke to someone nearby or send a hilarious meme to a friend right now!',
+              'Send a "You are awesome!" message to someone you love right now.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, color: Colors.white70),
+              style: TextStyle(fontSize: 16, color: Colors.white70),
             ),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () => _completeActivity(context, logId, 'Spread Joy'),
-              child: const Text('MISSION ACCOMPLISHED'),
+              onPressed: () => _completeActivity(context, logId, 'Joy Sequence'),
+              child: const Text('MISSION DONE'),
             ),
           ],
         ),
@@ -224,22 +269,21 @@ class ChallengeHub extends StatelessWidget {
 
 class GlassContainer extends StatelessWidget {
   final Widget child;
-  final EdgeInsetsGeometry? margin;
   final EdgeInsetsGeometry? padding;
 
-  const GlassContainer({super.key, required this.child, this.margin, this.padding});
+  const GlassContainer({super.key, required this.child, this.padding});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: margin,
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withOpacity(0.05),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white24),
+        border: Border.all(color: Colors.white10),
       ),
       child: child,
     );
   }
 }
+
