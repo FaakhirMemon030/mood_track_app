@@ -11,15 +11,13 @@ import 'features/mood/screens/challenge_hub.dart';
 import 'features/stats/screens/feedback_screen.dart';
 import 'features/stats/screens/mood_stats_screen.dart';
 import 'features/auth/services/auth_service.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Firebase initialization might fail without config files, so we wrap it.
-  try {
-    await Firebase.initializeApp();
-  } catch (e) {
-    debugPrint('Firebase init warning: $e');
-  }
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   
   runApp(
     const ProviderScope(
