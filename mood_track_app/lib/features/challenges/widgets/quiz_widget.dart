@@ -32,9 +32,33 @@ class _QuizWidgetState extends State<QuizWidget> {
     ],
     MoodType.anxious: [
       QuizQuestion(
-          question: "What is the only fruit that has seeds on the outside?",
+          question: "What fruit has seeds on the outside?",
           options: ["Apple", "Banana", "Strawberry", "Mango"],
           correctIndex: 2)
+    ],
+    MoodType.happy: [
+      QuizQuestion(
+          question: "What is the only state whose name can be typed on one row of a QWERTY keyboard?",
+          options: ["Alaska", "Texas", "Utah", "Ohio"],
+          correctIndex: 0)
+    ],
+    MoodType.neutral: [
+      QuizQuestion(
+          question: "Which country has the most natural lakes?",
+          options: ["USA", "Canada", "Russia", "Brazil"],
+          correctIndex: 1)
+    ],
+    MoodType.excited: [
+      QuizQuestion(
+          question: "How fast can a sneeze travel?",
+          options: ["10 mph", "50 mph", "100 mph", "500 mph"],
+          correctIndex: 2)
+    ],
+    MoodType.tired: [
+      QuizQuestion(
+          question: "What animal sleeping pattern is called 'unihemispheric'?",
+          options: ["Dolphins", "Lions", "Sloths", "Horses"],
+          correctIndex: 0)
     ],
   };
 

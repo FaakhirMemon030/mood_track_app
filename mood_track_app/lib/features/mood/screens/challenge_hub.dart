@@ -136,6 +136,12 @@ class _ChallengeHubState extends State<ChallengeHub> {
         return _buildAnxiousMission(context, logId);
       case MoodType.happy:
         return _buildHappyMission(context, logId);
+      case MoodType.neutral:
+        return _buildNeutralMission(context, logId);
+      case MoodType.excited:
+        return _buildExcitedMission(context, logId);
+      case MoodType.tired:
+        return _buildTiredMission(context, logId);
       default:
         return _buildGeneralMission(context, logId);
     }
@@ -146,6 +152,92 @@ class _ChallengeHubState extends State<ChallengeHub> {
   }
 
   // Activity UI (Step 2 final)
+  Widget _buildNeutralMission(BuildContext context, String logId) {
+    return FadeInUp(
+      child: GlassContainer(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          children: [
+            const Icon(Icons.balance, size: 80, color: Colors.grey),
+            const SizedBox(height: 24),
+            const Text(
+              'Final Mission: ZEN',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Clear your mind and find 3 things in the room that are perfectly still.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: Colors.white70),
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton(
+              onPressed: () => _completeActivity(context, logId, 'Zen Sequence'),
+              child: const Text('I AM CENTERED'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExcitedMission(BuildContext context, String logId) {
+    return FadeInUp(
+      child: GlassContainer(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          children: [
+            const Icon(Icons.star, size: 80, color: Colors.purpleAccent),
+            const SizedBox(height: 24),
+            const Text(
+              'Final Mission: STAR CATCHER',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Jump as high as you can 5 times and imagine you are catching stars!',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: Colors.white70),
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton(
+              onPressed: () => _completeActivity(context, logId, 'Stellar Sequence'),
+              child: const Text('STARS CAUGHT!'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTiredMission(BuildContext context, String logId) {
+    return FadeInUp(
+      child: GlassContainer(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          children: [
+            const Icon(Icons.cloud, size: 80, color: Colors.white54),
+            const SizedBox(height: 24),
+            const Text(
+              'Final Mission: CLOUD DRIFT',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Close your eyes for 30 seconds and imagine you are floating on a soft cloud.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: Colors.white70),
+            ),
+            const SizedBox(height: 32),
+            ElevatedButton(
+              onPressed: () => _completeActivity(context, logId, 'Cloud Sequence'),
+              child: const Text('I FEEL RESTED'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
   Widget _buildSmileMission(BuildContext context, String logId) {
     return FadeInUp(
       child: GlassContainer(
