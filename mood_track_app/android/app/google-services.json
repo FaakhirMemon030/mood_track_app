@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "578165500250",
+    "project_id": "mood-track-app-4b9ff",
+    "storage_bucket": "mood-track-app-4b9ff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:578165500250:android:fa036c34cb977656232b63",
+        "android_client_info": {
+          "package_name": "com.example.mood_track_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFnraIF9Hr9dp3skke9POG4t8qBuRMH1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
