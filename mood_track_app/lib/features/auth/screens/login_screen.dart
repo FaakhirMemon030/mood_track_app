@@ -14,8 +14,8 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _emailController = TextEditingController(text: 'admin@moodtrackapp.com');
+  final _passwordController = TextEditingController(text: 'admin@1122');
   bool _isLoading = false;
 
   Future<void> _login() async {
